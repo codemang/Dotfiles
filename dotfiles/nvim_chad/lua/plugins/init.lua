@@ -203,6 +203,7 @@ return {
           "lua_ls",
           "pyright",
           "ruby_lsp",
+          "clangd",
         },
         -- auto-install configured servers (with lspconfig)
         -- automatic_installation = true, -- not the same as ensure_installed
@@ -218,6 +219,7 @@ return {
           "pylint", -- python linter
           "eslint_d", -- js linter
           "ruby_lsp",
+          "clangd",
           "pyright"
         },
       })
