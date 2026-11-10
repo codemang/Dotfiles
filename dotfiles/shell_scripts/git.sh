@@ -170,11 +170,17 @@ git_rm_cold_storage() {
 # Bind ctrl-g to fuzzy-find over changed files in Git, and ctrl-b over Git branches.
 # Chosen by the running shell, not the OS: either shell can run on either OS.
 if [ -n "$ZSH_VERSION" ]; then
-  bindkey -s '^g' '$(fuzzy_find_changed_files)^M'
-  bindkey -s '^b' '$(fuzzy_find_branches)^M'
+  # Bind in every keymap: the prompt later runs `bindkey -v`, which switches to viins.
+  for keymap in emacs viins vicmd; do
+    bindkey -M $keymap -s '^g' '$(fuzzy_find_changed_files)^M'
+    bindkey -M $keymap -s '^b' '$(fuzzy_find_branches)^M'
+  done
 elif [[ $- == *i* ]]; then
-  bind '"\C-g":"$(fuzzy_find_changed_files)\015"'
-  bind '"\C-b":"$(fuzzy_find_branches)\015"'
+  # Bind in every keymap: the prompt later runs `set -o vi`, which switches to vi-insert.
+  for keymap in emacs-standard vi-insert vi-command; do
+    bind -m $keymap '"\C-g":"$(fuzzy_find_changed_files)\015"'
+    bind -m $keymap '"\C-b":"$(fuzzy_find_branches)\015"'
+  done
 fi
 
 # ---- Private Helpers ----
