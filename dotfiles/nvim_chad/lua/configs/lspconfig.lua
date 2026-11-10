@@ -1,31 +1,43 @@
--- load defaults i.e lua_lsp
-require("nvchad.configs.lspconfig").defaults()
-
-local lspconfig = require "lspconfig"
-
--- EXAMPLE
-local servers = { "pyright", "ruby_lsp", "clangd" }
+-- Uses the Neovim 0.11+ API (vim.lsp.config / vim.lsp.enable). nvim-lspconfig is still
+-- installed, but only to supply each server's default cmd/filetypes/root markers.
 local nvlsp = require "nvchad.configs.lspconfig"
 
-local on_attach = function(_, bufnr)
-  require("mappings.lsp")(bufnr)
-end
+-- NvChad's highlight groups and diagnostic styling. (Not nvlsp.defaults(): the pinned
+-- NvChad version still calls the deprecated require("lspconfig") inside it.)
+dofile(vim.g.base46_cache .. "lsp")
+require("nvchad.lsp").diagnostic_config()
+
+-- Settings shared by every server.
+vim.lsp.config("*", {
+  on_init = nvlsp.on_init,
+  capabilities = nvlsp.capabilities,
+})
+
+-- Buffer-local LSP mappings, for whichever server attaches.
+vim.api.nvim_create_autocmd("LspAttach", {
+  callback = function(args)
+    require "mappings.lsp"(args.buf)
+  end,
+})
 
 -- Place server overrides here.
-extensions = {}
+vim.lsp.config("lua_ls", {
+  settings = {
+    Lua = {
+      diagnostics = { globals = { "vim" } },
+      workspace = {
+        library = {
+          vim.fn.expand "$VIMRUNTIME/lua",
+          vim.fn.expand "$VIMRUNTIME/lua/vim/lsp",
+          vim.fn.stdpath "data" .. "/lazy/ui/nvchad_types",
+          vim.fn.stdpath "data" .. "/lazy/lazy.nvim/lua/lazy",
+          "${3rd}/luv/library",
+        },
+        maxPreload = 100000,
+        preloadFileSize = 10000,
+      },
+    },
+  },
+})
 
--- lsps with default config
-for _, lsp in ipairs(servers) do
-  extension = extensions[lsp]
-  if extension == nil then extension = {} end
-
-  default_config = {
-    on_attach = on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-  }
-
-  final_config = vim.tbl_extend("force", default_config, extension)
-
-  lspconfig[lsp].setup(final_config)
-end
+vim.lsp.enable { "lua_ls", "pyright", "ruby_lsp", "clangd" }
