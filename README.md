@@ -23,45 +23,31 @@ This requires your password at a few steps. Once this completes, you must...
 
 ### Manual Steps
 
-1) Sign in to 1Password using the QR code from your phone
-
-1) [Create new Github SSH keys](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) and [add it to your ssh config](https://www.keybits.net/post/automatically-use-correct-ssh-key-for-remote-git-repo/)
-
-1) In order to push dotfiles in the future you need to switch the remote to the
-SSH version
+1. [Remap caps lock to control](https://stackoverflow.com/questions/127591/using-caps-lock-as-esc-in-mac-os-x/40254864#40254864)
+1. Change the [next/previous tab shortcut keys](https://superuser.com/questions/497526/how-to-customize-google-chrome-keyboard-shortcuts) for chrome.
+1. Sign in to the Chrome browser so that extensions are synced.
+1. Sign in to 1Password using the QR code from your phone
+1. Configure 1Password settings - they are not synced across devices.
+1. [Create new Github SSH keys](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/) and [add it to your ssh config](https://www.keybits.net/post/automatically-use-correct-ssh-key-for-remote-git-repo/)
+1. Update the `dotfiles` folder to be a git repo synced with the Github remote.
 
     ```
-    $ git remote set-url origin git@github.com:codemang/dotfiles.git
+    cd ~/dotfiles
+    git init -b master
+    git remote add origin git@github.com:codemang/Dotfiles.git
+    git fetch origin
+    git reset origin/master
+    git branch --set-upstream-to=origin/master
     ```
-
-1) [Remap caps lock to control](https://stackoverflow.com/questions/127591/using-caps-lock-as-esc-in-mac-os-x/40254864#40254864)
-
-1) Open spectacle manually and give it the permissions it needs.
-
-1) Go to System Preferences => Keyboard => Shortcuts => Spotlight, and disable
-hotkeys for spotlight
-
-1) Open alfred and change hotkey to `cmd + space`
-
-1) Configure Finder to include these favorites
-    * Home Directory
-    * Screenshots
-    * Personal directory
-
-1) Change the [next/previous tab shortcut
-keys](https://superuser.com/questions/497526/how-to-customize-google-chrome-keyboard-shortcuts) for chrome
-
-1) Signin to the Chrome browser so that extensions are synced
-
-1) Install [token_manager](https://github.com/codemang/token_manager)
-
-1) Create [github
-token](https://help.github.com/en/articles/creating-a-personal-access-token-for-the-command-line)
-to be used by the [Copy Commit To PR](https://github.com/codemang/dotfiles/blob/master/util/copy_commit_to_pr.rb) script
-
-1)  Run `$ token_manager add github_copy_commit_to_pr [GITHUB TOKEN]`
-
-1) Install all dependencies for the `coq_nvim` plugin for `nvim`. Simply open up a vim buffer and run the command `:COQdeps`.
+1. Open Rectangle manually and give it the permissions it needs.
+1. Update the Rectangle shortcuts
+1. Go to System Preferences => Keyboard => Shortcuts => Spotlight, and disable hotkeys for spotlight
+1. Open alfred and change hotkey to `cmd + space`
+1. Set up the bookmark search for Alfred
+1. Configure Finder to include these favorites
+    - Home Directory
+    - Screenshots
+    - Personal directory
 
 ### Updates
 
