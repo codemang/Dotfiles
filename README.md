@@ -9,7 +9,7 @@ packages, and other tools I use daily.
 
 For a first time installation
 ```
-$ git clone https://github.com/codemang/dotfiles.git
+$ mkdir dotfiles && curl -L https://api.github.com/repos/codemang/dotfiles/tarball | tar xz -C dotfiles --strip-components=1
 $ cd dotfiles
 $ bootstrap/install.sh osx
 ```
