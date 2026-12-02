@@ -1,6 +1,6 @@
 # macOS-only tools: tmux clipboard fix, nerd font for nvim icons, zsh, file sync (macOS)
 require_macos
-brew_install \
+mac_install \
   reattach-to-user-namespace \
   font-hack-nerd-font \
   zsh \

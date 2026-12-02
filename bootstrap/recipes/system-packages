@@ -1,5 +1,5 @@
-# Homebrew and everything installed with it (macOS).
-homebrew
+# Homebrew or MacPorts, and everything installed with it (macOS).
+mac-package-manager
 cli-tools
 mac-tools
 casks

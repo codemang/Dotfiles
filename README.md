@@ -14,6 +14,8 @@ $ cd dotfiles
 $ bootstrap/install.sh osx
 ```
 
+On an Intel Mac, which Homebrew is dropping, use `bootstrap/install.sh --intel osx` (MacPorts and Installomator instead of Homebrew).
+
 This requires your password at a few steps. Once this completes, you must...
 
 * Restart your computer for certain configurations to take effect.
@@ -75,7 +77,7 @@ Overview
 
 At a high level, this repo executes the following steps.
 
-* Install system wide packages via brew and brew cask
+* Install system wide packages via brew and brew cask (or MacPorts)
 * Installs a ruby version manager and the latest stable version of ruby
 * Installs language specific packages through RubyGems and NPM
 * Installs zsh packages that are not available via package managers

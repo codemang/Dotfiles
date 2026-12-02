@@ -4,6 +4,9 @@ export EDITOR=nvim
 # links bootstrap's dotfiles step makes, like tmux_switch_session.
 export PATH="$HOME/.local/bin:$PATH"
 
+# MacPorts' commands, on Macs that use it instead of Homebrew.
+[ -d /opt/local/bin ] && export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+
 # Node, Ruby and Python versions
 source $DOTFILES/dotfiles/shell_scripts/mise.sh
 

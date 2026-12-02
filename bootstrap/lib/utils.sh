@@ -44,14 +44,98 @@ link() {
 #
 # install_packages works on either OS. The others each use one package manager.
 
-# Install packages on either OS: Homebrew on macOS, the system's package managers
-# on Linux.
+# Install packages on either OS: Homebrew or MacPorts on macOS, the system's
+# package managers on Linux. Names are Homebrew's; mac_install translates them.
 install_packages() {
   if is_macos; then
-    brew_install "$@"
+    mac_install "$@"
   else
     linux_install "$@"
   fi
+}
+
+# True for an Intel Mac setup: MacPorts for packages and Installomator for GUI
+# apps, since Homebrew is dropping Intel. Set by install.sh --intel, or
+# BOOTSTRAP_INTEL=1 (=0 forces the Homebrew setup). Unset, it's true on a machine
+# that has MacPorts but not Homebrew, so reruns keep the setup they started with.
+intel_setup() {
+  case ${BOOTSTRAP_INTEL:-} in
+    1) return 0 ;;
+    0) return 1 ;;
+    "") [[ -x /opt/local/bin/port ]] && ! command -v brew > /dev/null ;;
+    *) die "BOOTSTRAP_INTEL must be 1 or 0, not '$BOOTSTRAP_INTEL'" ;;
+  esac
+}
+# MacPorts installs to /opt/local, which a fresh machine doesn't have on PATH.
+if is_macos && intel_setup; then
+  export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+fi
+
+# Install Homebrew formulae with the macOS package manager: MacPorts for an
+# Intel setup, Homebrew otherwise.
+mac_install() {
+  if intel_setup; then
+    port_install "$@"
+  else
+    brew_install "$@"
+  fi
+}
+
+# Install packages with MacPorts, skipping installed ones. Takes Homebrew names
+# and installs the matching port; one MacPorts lacks or fails on is a warning,
+# not a failure.
+port_install() {
+  require_macos
+  local installed package port
+  installed=" $(port -q installed 2> /dev/null | awk '{print $1}' | tr '\n' ' ') "
+  for package in "$@"; do
+    port=$(_port_name "$package")
+    if [[ -z "$port" ]]; then
+      warn "$package has no MacPorts port; skipping"
+    elif [[ "$installed" == *" $port "* ]]; then
+      echo "* $port - already installed"
+    elif sudo port -N install "$port"; then
+      echo "* $port - newly installed"
+    else
+      warn "couldn't install $port with MacPorts"
+    fi
+  done
+}
+
+# Install GUI apps with Installomator (https://github.com/Installomator/Installomator),
+# by its labels (see its Labels.txt). It downloads each from the vendor, checks
+# the developer's signature, picks the Intel or Apple Silicon build, and skips
+# apps already up to date. One that fails is a warning, not a failure.
+installomator_install() {
+  require_macos
+  local version script label
+  version=$(curl -fsSL https://api.github.com/repos/Installomator/Installomator/releases/latest |
+    sed -n 's/.*"tag_name": *"\([^"]*\)".*/\1/p')
+  [[ -n "$version" ]] || die "couldn't find the latest Installomator version"
+  script="$(mktemp -d)/Installomator.sh"
+  curl -fsSL -o "$script" "https://raw.githubusercontent.com/Installomator/Installomator/$version/Installomator.sh"
+  for label in "$@"; do
+    # DEBUG=0 installs for real (the script defaults to a dry run). Quit-and-
+    # update prompts and notifications are off: nobody's watching for them.
+    if sudo /bin/zsh "$script" "$label" DEBUG=0 NOTIFY=silent BLOCKING_PROCESS_ACTION=ignore LOGGING=WARN; then
+      echo "* $label - installed or up to date"
+    else
+      warn "Installomator couldn't install $label"
+    fi
+  done
+  rm -rf "$(dirname "$script")"
+}
+
+# The MacPorts port for a Homebrew formula: the same name unless listed here.
+# Empty for ones MacPorts doesn't have, like Homebrew taps (user/tap/name).
+_port_name() {
+  case $1 in
+    */*) ;;
+    openssl@3) echo openssl3 ;;
+    reattach-to-user-namespace) echo tmux-pasteboard ;;
+    font-hack-nerd-font) ;;
+    *) echo "$1" ;;
+  esac
 }
 
 # Install Homebrew formulae or casks, skipping ones already installed. Homebrew

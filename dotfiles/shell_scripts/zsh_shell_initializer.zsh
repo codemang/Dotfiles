@@ -16,5 +16,11 @@ autoload -Uz compinit
 compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-# Enable zsh syntax highlighting
-source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# Enable zsh syntax highlighting, from Homebrew (Apple Silicon, then Intel) or MacPorts
+for _zsh_hl in /opt/homebrew /usr/local /opt/local; do
+  if [ -f $_zsh_hl/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+    source $_zsh_hl/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+    break
+  fi
+done
+unset _zsh_hl

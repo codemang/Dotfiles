@@ -5,11 +5,22 @@ built-in bash 3.2.
 
 ```sh
 bootstrap/install.sh osx              # set up a Mac
+bootstrap/install.sh --intel osx      # set up an Intel Mac (MacPorts + Installomator, no Homebrew)
 bootstrap/install.sh linux            # set up a Linux machine
 bootstrap/install.sh cli-tools nvim-config   # just these
 bootstrap/install.sh --dry-run osx    # print what would run, in order
 bootstrap/install.sh --list           # every recipe and ingredient
 ```
+
+## Intel Macs
+
+Homebrew is dropping Intel Macs. `--intel` (or `BOOTSTRAP_INTEL=1`) builds
+MacPorts from source (needs the Xcode Command Line Tools) and installs packages
+with it. MacPorts has no GUI apps, so `casks` installs them with
+[Installomator](https://github.com/Installomator/Installomator) instead.
+Homebrew taps and the nerd font are skipped with a warning. Later runs pick the
+Intel setup again on their own when MacPorts is installed and Homebrew isn't;
+`BOOTSTRAP_INTEL=0` overrides that.
 
 ## Ingredients and recipes
 
@@ -32,8 +43,12 @@ To add a step, add an ingredient. To group steps, add a recipe listing them.
 | Helper | What it does |
 | --- | --- |
 | `link <repo path> <target>` | Symlink a repo file into place; an existing different file is moved to `<target>.replaced` |
-| `install_packages <pkg>...` | Install on either OS: `brew_install` on macOS, `linux_install` on Linux |
+| `install_packages <pkg>...` | Install on either OS: `mac_install` on macOS, `linux_install` on Linux |
+| `mac_install <pkg>...` | Homebrew-named packages with `port_install` for an Intel setup, `brew_install` otherwise (macOS) |
 | `brew_install [--cask] <pkg>...` | Homebrew formulae or casks, skipping installed ones (macOS) |
+| `port_install <pkg>...` | MacPorts ports for Homebrew names (renames in `_port_name`), skipping installed ones; a missing one is a warning (macOS) |
+| `installomator_install <label>...` | GUI apps by Installomator label, from the vendor with signature checks; a failed one is a warning (macOS) |
+| `intel_setup` | True for an Intel Mac setup: `--intel`/`BOOTSTRAP_INTEL=1`, or MacPorts present without Homebrew |
 | `linux_install <pkg>...` | System packages, each with the first of apt-get, dnf/yum that has it, using sudo unless root; one none has is a warning (Linux) |
 | `gem_install <gem>...` | Global gems for mise's Ruby, skipping installed ones |
 | `npm_install <pkg>...` | Global npm packages for mise's Node, skipping installed ones |

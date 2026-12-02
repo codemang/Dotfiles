@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Install ingredients and recipes. See README.md.
 #
-# Usage: install.sh [--dry-run] <name>...
+# Usage: install.sh [--dry-run] [--intel] <name>...
 #        install.sh --list
 #
 # A name is an ingredient (ingredients/<name>.sh, one install step) or a recipe
 # (recipes/<name>, a list of other names, one per line). Recipes nest to any
 # depth. Every ingredient runs at most once per run, in the order it's first
 # reached, and the run stops at the first one that fails.
+#
+# --intel: set up an Intel Mac, which Homebrew is dropping: MacPorts for
+# packages, Installomator for GUI apps. Same as BOOTSTRAP_INTEL=1.
 #
 # Plain bash 3.2 (macOS's /bin/bash), so it runs on a machine with nothing
 # installed: no associative arrays.
@@ -73,6 +76,7 @@ main() {
   while [[ $# -gt 0 ]]; do
     case $1 in
       --dry-run) dry_run=true ;;
+      --intel) export BOOTSTRAP_INTEL=1 ;;
       --list) list; return ;;
       -h | --help) usage ;;
       -*) die "unknown option $1" ;;
