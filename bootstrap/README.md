@@ -14,9 +14,9 @@ bootstrap/install.sh --list           # every recipe and ingredient
 
 ## Intel Macs
 
-Homebrew is dropping Intel Macs. `--intel` (or `BOOTSTRAP_INTEL=1`) builds
-MacPorts from source (needs the Xcode Command Line Tools) and installs packages
-with it. MacPorts has no GUI apps, so `casks` installs them with
+Homebrew is dropping Intel Macs. `--intel` (or `BOOTSTRAP_INTEL=1`) installs
+the Xcode Command Line Tools (silently where it can), builds MacPorts from
+source, and installs packages with it. MacPorts has no GUI apps, so `casks` installs them with
 [Installomator](https://github.com/Installomator/Installomator) instead.
 Homebrew taps and the nerd font are skipped with a warning. Later runs pick the
 Intel setup again on their own when MacPorts is installed and Homebrew isn't;
