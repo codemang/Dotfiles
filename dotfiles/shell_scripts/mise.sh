@@ -9,3 +9,7 @@ if command -v mise > /dev/null; then
 fi
 
 alias tsx="npx tsx"
+
+deactivate_mise() {
+    eval "$(command mise deactivate)"
+}
