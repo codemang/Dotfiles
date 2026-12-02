@@ -6,6 +6,7 @@ shell-rc
 zsh
 dotfiles
 claude
+herdr
 herdr-plugins
 nvim-config
 tmux-config

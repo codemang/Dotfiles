@@ -1,4 +1,6 @@
 # Link this repo's herdr plugins (util/herdr_plugins) into herdr, enabled
+# The herdr step installs it here, which a fresh machine doesn't have on PATH.
+export PATH="$HOME/.local/bin:$PATH"
 if ! command -v herdr > /dev/null; then
   warn "herdr isn't installed; skipping its plugins"
   exit 0
