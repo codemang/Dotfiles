@@ -12,3 +12,10 @@ fi
 
 # Settings Claude writes (like /config changes) land in the repo, to commit or discard.
 link dotfiles/claude/settings.json ~/.claude/settings.json
+
+# Global instructions and personal skills. Edits made through ~/.claude land in the repo.
+link dotfiles/claude/CLAUDE.md ~/.claude/CLAUDE.md
+link dotfiles/claude/instructions ~/.claude/instructions
+for skill in improve-code address-pr-feedback; do
+  link "dotfiles/claude/skills/$skill" "$HOME/.claude/skills/$skill"
+done
