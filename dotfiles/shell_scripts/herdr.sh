@@ -21,6 +21,22 @@ hr() {
   herdr-reviewr "$@"
 }
 
+# Rename the current Herdr workspace to the current directory's name, e.g. 'yoshi'.
+#
+# Usage: hr_rename
+hr_rename() {
+  local workspace_id
+  workspace_id=$(herdr pane current | jq -re .result.pane.workspace_id) || {
+    echo "hr_rename: not inside a Herdr pane" >&2
+    return 1
+  }
+
+  local label
+  label=$(basename "$PWD")
+  herdr workspace rename "$workspace_id" "$label" > /dev/null || return 1
+  echo "Renamed workspace to $label"
+}
+
 # Open a GitHub PR for review in a new Herdr workspace.
 #
 # Finds the local clone with z (cloning into $DEV_DIR, default ~/projects, if
