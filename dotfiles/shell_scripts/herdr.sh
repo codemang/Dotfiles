@@ -37,6 +37,9 @@ hr_rename() {
   echo "Renamed workspace to $label"
 }
 
+# Open a new Herdr workspace in the home directory and focus it.
+alias hrn='herdr workspace create --cwd "$HOME" --focus > /dev/null'
+
 # Open a GitHub PR for review in a new Herdr workspace.
 #
 # Finds the local clone with z (cloning into $DEV_DIR, default ~/projects, if
