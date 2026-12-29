@@ -1,7 +1,5 @@
 local map = vim.keymap.set
 
-local general_utils = require("utils.general")
-
 return function()
   -- Misc optimizations.
   map("n", ";", ":", { desc = "CMD enter command mode" })
@@ -23,7 +21,7 @@ return function()
     "<Leader>cfp",
     function()
       local filepath = vim.fn.expand('%:.')
-      os.execute("echo '" .. filepath .."' | " .. general_utils.copy_command())
+      vim.fn.setreg('+', filepath)
     end,
     { desc = "copy file path" }
   )
@@ -34,7 +32,7 @@ return function()
     "<Leader>cfn",
     function()
       local filename = vim.api.nvim_buf_get_name(0):match("^.+/(.+)$")
-      os.execute("echo '" .. filename .."' | " .. general_utils.copy_command())
+      vim.fn.setreg('+', filename)
     end,
     { desc = "copy file name" }
   )
