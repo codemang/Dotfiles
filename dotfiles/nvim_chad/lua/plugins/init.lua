@@ -260,14 +260,15 @@ return {
     lazy = false
   },
 
-  -- Live-preview markdown in the browser.
+  -- Live-preview markdown in Vivify (https://github.com/jannis-baum/Vivify),
+  -- which follows relative links and hides frontmatter. Needs the 'viv'
+  -- executable on PATH.
   {
-    "iamcco/markdown-preview.nvim",
-    cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-    build = "cd app && yarn install",
+    "jannis-baum/vivify.vim",
+    cmd = { "Vivify" },
     init = function()
-      vim.g.mkdp_filetypes = { "markdown" }
+      -- Defined in init (not config) so the alias exists before the plugin lazy-loads.
+      vim.api.nvim_create_user_command("MarkdownView", "Vivify", { desc = "Preview markdown in Vivify" })
     end,
-    ft = { "markdown" },
   },
 }
