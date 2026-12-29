@@ -2,6 +2,23 @@ require "nvchad.options"
 
 vim.opt.clipboard = 'unnamedplus'
 
+-- Over SSH, copy via OSC 52 so yanks reach the local machine's clipboard
+-- through the terminal. Otherwise Neovim picks xclip, which fails without a
+-- usable X display. Paste falls back to the unnamed register because reading
+-- the clipboard via OSC 52 is slow or unsupported in many terminals; use the
+-- terminal's own paste (Cmd+V) to paste from the local machine.
+if vim.env.SSH_TTY then
+  local osc52 = require('vim.ui.clipboard.osc52')
+  local function paste_unnamed()
+    return { vim.fn.split(vim.fn.getreg(''), '\n'), vim.fn.getregtype('') }
+  end
+  vim.g.clipboard = {
+    name = 'OSC 52',
+    copy = { ['+'] = osc52.copy('+'), ['*'] = osc52.copy('*') },
+    paste = { ['+'] = paste_unnamed, ['*'] = paste_unnamed },
+  }
+end
+
 -- Erase all extra spaces on save.
 vim.cmd [[
   augroup RemoveTrailingLinesOnSave
