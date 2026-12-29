@@ -1,5 +1,5 @@
 {
-  "LuaSnip": { "branch": "master", "commit": "faf3c94a44508cec1b961406d36cc65113ff3b98" },
+  "LuaSnip": { "branch": "master", "commit": "8f449f085441b134cc7c14f7b4cb55b881f6871a" },
   "NvChad": { "branch": "v2.5", "commit": "0805d9bd5aec61ce568dc39025464180bb71affe" },
   "base46": { "branch": "v3.0", "commit": "97b5c1ad2e4d1d41b7bd0fa95aa10e73e5a13237" },
   "better-escape.nvim": { "branch": "master", "commit": "3f4bc0b326606264ff75967f59091b5ddada0554" },
